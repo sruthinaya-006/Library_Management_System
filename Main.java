@@ -16,10 +16,11 @@ public class Main {
             System.out.println("1. Add Book");
             System.out.println("2. Display Books");
             System.out.println("3. Search Book");
-            System.out.println("4. Borrow Book");
-            System.out.println("5. Return Book");
-            System.out.println("6. Delete Book");
-            System.out.println("7. Exit");
+            System.out.println("4. Update Book");
+            System.out.println("5. Borrow Book");
+            System.out.println("6. Return Book");
+            System.out.println("7. Delete Book");
+            System.out.println("8. Exit");
 
             System.out.print("Enter your choice: ");
             choice = sc.nextInt();
@@ -54,30 +55,44 @@ public class Main {
                 case 4:
                     System.out.print("Enter Book ID: ");
                     id = sc.nextInt();
-                    library.borrowBook(id);
+                    sc.nextLine();
+
+                    System.out.print("Enter New Book Name: ");
+                    name = sc.nextLine();
+
+                    System.out.print("Enter New Author Name: ");
+                    author = sc.nextLine();
+
+                    library.updateBook(id, name, author);
                     break;
 
                 case 5:
                     System.out.print("Enter Book ID: ");
                     id = sc.nextInt();
-                    library.returnBook(id);
+                    library.borrowBook(id);
                     break;
 
                 case 6:
                     System.out.print("Enter Book ID: ");
                     id = sc.nextInt();
-                    library.deleteBook(id);
+                    library.returnBook(id);
                     break;
 
                 case 7:
-                    System.out.println("Thank you!");
+                    System.out.print("Enter Book ID: ");
+                    id = sc.nextInt();
+                    library.deleteBook(id);
+                    break;
+
+                case 8:
+                    System.out.println("Thank you for using Library Management System!");
                     break;
 
                 default:
                     System.out.println("Invalid choice!");
             }
 
-        } while (choice != 7);
+        } while (choice != 8);
 
         sc.close();
     }

@@ -31,7 +31,15 @@ public class Book {
         return available;
     }
 
-    // Setter
+    // Setters
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setAuthor(String author) {
+        this.author = author;
+    }
+
     public void setAvailable(boolean available) {
         this.available = available;
     }
